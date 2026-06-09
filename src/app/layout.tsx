@@ -72,7 +72,7 @@ export default function RootLayout({
         )}
         <script
           dangerouslySetInnerHTML={{
-            __html: `console.log("%c 🚀 Website proudly developed by Ayush (https://github.com/Ayushs777) ", "background: #1c1917; color: #fecdd3; font-size: 14px; padding: 10px; border-radius: 5px; font-family: sans-serif;");`,
+            __html: `console.log("%c 🚀 Website proudly developed by Ayush (https://ayush-portfolio-2-0-o72l.vercel.app/) ", "background: #1c1917; color: #fecdd3; font-size: 14px; padding: 10px; border-radius: 5px; font-family: sans-serif;");`,
           }}
         />
       </head>

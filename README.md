@@ -13,8 +13,9 @@ A full-stack premium e-commerce platform built for Awadh-E-Lucknow, featuring Lu
 
 ### Developed By
 
-**[Ayush Chaudhary](https://github.com/Ayushs777)**  
-*Full Stack Developer*
+**[Ayush Chaudhary](https://ayush-portfolio-2-0-o72l.vercel.app/)**  
+*Full Stack Developer*  
+[GitHub](https://github.com/Ayushs777) | [Portfolio](https://ayush-portfolio-2-0-o72l.vercel.app/)
 
 This project was built and designed from the ground up by Ayush. All code and system architecture within this repository is the intellectual property of its creator.
 
