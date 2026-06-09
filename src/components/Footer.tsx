@@ -107,8 +107,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/10 pt-6 text-center text-sm text-stone-400">
-          <p>&copy; {new Date().getFullYear()} Aura-e-Awadh. All rights reserved.</p>
+        <div className="mt-12 flex flex-col items-center justify-center gap-2 border-t border-white/10 pt-6 text-sm text-stone-400 sm:flex-row sm:gap-4">
+          <p>&copy; {new Date().getFullYear()} Awadh-E-Lucknow. All rights reserved.</p>
+          <span className="hidden sm:inline">|</span>
+          <p>Developed with ❤️ by <a href="https://github.com/Ayushs777" target="_blank" rel="noopener noreferrer" className="text-rose-200 hover:text-white transition">Ayush</a></p>
         </div>
       </div>
     </footer>

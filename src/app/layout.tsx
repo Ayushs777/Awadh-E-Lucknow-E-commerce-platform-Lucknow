@@ -70,6 +70,11 @@ export default function RootLayout({
             }}
           />
         )}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `console.log("%c 🚀 Website proudly developed by Ayush (https://github.com/Ayushs777) ", "background: #1c1917; color: #fecdd3; font-size: 14px; padding: 10px; border-radius: 5px; font-family: sans-serif;");`,
+          }}
+        />
       </head>
       <body suppressHydrationWarning className="flex min-h-full flex-col bg-white font-sans text-stone-950">
         <AppProviders>
