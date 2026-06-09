@@ -1,0 +1,37 @@
+{
+  "name": "hellohi-clone",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node --max-old-space-size=3072 node_modules/next/dist/bin/next build --webpack",
+    "start": "next start",
+    "qa": "test\\run-tests.bat",
+    "verify": "node test/verify-lib.mjs && npx playwright test",
+    "verify:lib": "node test/verify-lib.mjs"
+  },
+  "dependencies": {
+    "@clerk/nextjs": "^7.4.3",
+    "lucide-react": "^1.17.0",
+    "mongoose": "^9.6.3",
+    "next": "16.2.6",
+    "next-cloudinary": "^6.17.5",
+    "razorpay": "^2.9.6",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-hot-toast": "^2.6.0",
+    "zustand": "^5.0.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.60.0",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.6",
+    "playwright": "^1.60.0",
+    "tailwindcss": "^4",
+    "typescript": "^5"
+  }
+}

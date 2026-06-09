@@ -1,0 +1,12 @@
+
+> hellohi-clone@0.1.0 dev
+> next dev --hostname 127.0.0.1 --port 3000
+
+▲ Next.js 16.2.6 (Turbopack)
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+- Environments: .env.local
+✓ Ready in 3.1s
+Creating turbopack project { dir: 'E:\\vishu website\\hellohi-clone', testMode: true }
+
+[?25h
