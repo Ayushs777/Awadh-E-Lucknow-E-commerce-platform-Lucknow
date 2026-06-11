@@ -4,7 +4,7 @@ const publicPages = [
   { path: '/', title: 'Aura-e-Awadh' },
   { path: '/cart', heading: /Shopping Cart/i },
   { path: '/contact', heading: /Contact/i },
-  { path: '/search?q=saree', heading: /Results for|Search Products/i },
+  { path: '/search?q=shirts', heading: /Results for|Search Products/i },
   { path: '/privacy-policy', heading: /Privacy/i },
   { path: '/return-policy', heading: /Return/i },
 ];

@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import AppProviders from "@/components/AppProviders";
 import { shouldBypassClerk } from "@/lib/qa-mode";
+import Script from "next/script";
 
 const poppins = Poppins({
   weight: ["400", "500", "600", "700"],
@@ -15,8 +16,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL("https://auraeawadh.in"),
   title: "Aura-e-Awadh | Clothing from Lucknow",
-  description:
-    "Shop premium sarees, indo western styles, suit sets, and co-ord sets from Aura-e-Awadh.",
+  description: "Shop premium shirts, kurtas, trousers, and sherwanis from Aura-e-Awadh.",
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
@@ -26,15 +26,14 @@ export const metadata: Metadata = {
   keywords: [
     "Aura-e-Awadh",
     "Lucknow clothing",
-    "ethnicwear",
-    "sarees",
-    "suit sets",
-    "indo western",
+    "shirts",
+    "kurtas",
+    "sherwanis",
+    "trousers",
   ],
   openGraph: {
     title: "Aura-e-Awadh | Clothing from Lucknow",
-    description:
-      "Premium Lucknow-inspired ethnicwear, sarees, suit sets, and modern occasionwear.",
+    description: "Premium Lucknow-inspired men's clothing, shirts, kurtas, and modern occasionwear.",
     siteName: "Aura-e-Awadh",
     type: "website",
     images: [
@@ -60,17 +59,21 @@ export default function RootLayout({
   const qaBypass = shouldBypassClerk();
 
   return (
-    <html lang="en" className={`h-full antialiased ${poppins.variable}`}>
+    <html lang="en" className={`h-full antialiased ${poppins.variable}`} suppressHydrationWarning>
       <head>
         <meta name="theme-color" content="#44403c" />
         {qaBypass && (
-          <script
+          <Script
+            id="qa-bypass"
+            strategy="beforeInteractive"
             dangerouslySetInnerHTML={{
               __html: `window.__QA_BYPASS_CLERK__ = true;`,
             }}
           />
         )}
-        <script
+        <Script
+          id="author-credit"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `console.log("%c 🚀 Website proudly developed by Ayush (https://ayush-portfolio-2-0-o72l.vercel.app/) ", "background: #1c1917; color: #fecdd3; font-size: 14px; padding: 10px; border-radius: 5px; font-family: sans-serif;");`,
           }}
@@ -82,7 +85,9 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </AppProviders>
-        <script
+        <Script
+          id="service-worker-registration"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `
               if ('serviceWorker' in navigator) {

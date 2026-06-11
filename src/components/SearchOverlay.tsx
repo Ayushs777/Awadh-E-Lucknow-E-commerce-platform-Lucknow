@@ -170,7 +170,7 @@ export default function SearchOverlay({ onClose }: SearchOverlayProps) {
           <div className="p-5">
             <p className="text-xs font-semibold uppercase tracking-widest text-stone-400 mb-3">Popular Categories</p>
             <div className="flex flex-wrap gap-2">
-              {["Saree", "Indo Western", "Suit Set", "Co-ord Set"].map((c) => (
+              {["Shirts", "Kurtas", "Trousers", "Sherwanis"].map((c) => (
                 <Link
                   key={c}
                   href={`/category/${c.toLowerCase().replace(/ /g, "-")}`}

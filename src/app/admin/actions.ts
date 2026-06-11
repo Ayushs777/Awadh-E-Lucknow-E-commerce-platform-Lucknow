@@ -343,10 +343,10 @@ export async function getCategories() {
   
   if (categories.length === 0) {
     const defaults = [
-      { name: "Saree", slug: "saree", description: "Graceful traditional Sarees" },
-      { name: "Indo Western", slug: "indo-western", description: "Modern Indo Western fusion wear" },
-      { name: "Suit Set", slug: "suit-set", description: "Timeless traditional Suit Sets" },
-      { name: "Co-ord Set", slug: "co-ord-set", description: "Stylish matching Co-ord Sets" },
+      { name: "Shirts", slug: "shirts", description: "Casual and formal shirts" },
+      { name: "Kurtas", slug: "kurtas", description: "Classic ethnic wear" },
+      { name: "Trousers", slug: "trousers", description: "Comfortable and stylish bottoms" },
+      { name: "Sherwanis", slug: "sherwanis", description: "Premium wedding collection" },
     ];
     await Category.insertMany(defaults);
     categories = await Category.find({}).populate({ path: "parent", strictPopulate: false }).sort({ name: 1 }).lean();

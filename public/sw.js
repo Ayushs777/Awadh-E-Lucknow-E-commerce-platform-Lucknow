@@ -1,4 +1,4 @@
-const CACHE_NAME = "aura-e-awadh-v2";
+const CACHE_NAME = "aura-e-awadh-v3";
 const STATIC_ASSETS = [
   "/",
   "/shop",

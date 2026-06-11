@@ -177,7 +177,7 @@ export default function ProductDetailsClient({
             <h1 className="mt-2 text-3xl font-semibold tracking-normal text-stone-950 lg:text-4xl">
               {product.name}
             </h1>
-            <p className="mt-1 text-sm text-stone-500">Gender: {product.gender || "Women"}</p>
+            <p className="mt-1 text-sm text-stone-500">Gender: {product.gender || "Men"}</p>
           </div>
 
           {/* Pricing Info */}

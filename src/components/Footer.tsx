@@ -7,10 +7,10 @@ import { usePathname } from "next/navigation";
 
 const quickLinks = [
   { name: "Home", href: "/" },
-  { name: "Saree", href: "/category/saree" },
-  { name: "Indo Western", href: "/category/indo-western" },
-  { name: "Suit Set", href: "/category/suit-set" },
-  { name: "Co-ord Set", href: "/category/co-ord-set" },
+  { name: "Shirts", href: "/category/shirts" },
+  { name: "Kurtas", href: "/category/kurtas" },
+  { name: "Trousers", href: "/category/trousers" },
+  { name: "Sherwanis", href: "/category/sherwanis" },
   { name: "Contact Us", href: "/contact" },
 ];
 

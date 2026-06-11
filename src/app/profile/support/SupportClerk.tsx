@@ -7,23 +7,17 @@ import { useUser } from "@clerk/nextjs";
 import toast from "react-hot-toast";
 
 export default function SupportClerk() {
-  const { user } = useUser();
+  const { user, isLoaded } = useUser();
   const [tickets, setTickets] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loadingTickets, setLoadingTickets] = useState(true);
   const [isAdding, setIsAdding] = useState(false);
+
+  const loading = loadingTickets || !isLoaded;
 
   const [newTicket, setNewTicket] = useState({
     subject: "",
     message: "",
   });
-
-  useEffect(() => {
-    if (user?.primaryEmailAddress?.emailAddress) {
-      fetchTickets(user.primaryEmailAddress.emailAddress);
-    } else if (user === null) {
-      setLoading(false);
-    }
-  }, [user]);
 
   const fetchTickets = async (email: string) => {
     try {
@@ -32,9 +26,18 @@ export default function SupportClerk() {
     } catch {
       toast.error("Failed to load tickets");
     } finally {
-      setLoading(false);
+      setLoadingTickets(false);
     }
   };
+
+  useEffect(() => {
+    if (isLoaded && user?.primaryEmailAddress?.emailAddress) {
+      fetchTickets(user.primaryEmailAddress.emailAddress);
+    } else if (isLoaded && user === null) {
+      // User is not signed in, tickets shouldn't load
+      setTimeout(() => setLoadingTickets(false), 0);
+    }
+  }, [user, isLoaded]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

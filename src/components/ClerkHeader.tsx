@@ -7,16 +7,20 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCartStore } from "@/store/useCartStore";
 import { useAuth, useUser, UserButton } from "@clerk/nextjs";
-import SearchOverlay from "@/components/SearchOverlay";
+import dynamic from "next/dynamic";
 import { isAdminEmail } from "@/lib/admin-email";
+
+const SearchOverlay = dynamic(() => import("@/components/SearchOverlay"), {
+  ssr: false,
+});
 
 const navigation = [
   { name: "Home", href: "/" },
   { name: "Shop All", href: "/shop" },
-  { name: "Saree", href: "/category/saree" },
-  { name: "Indo Western", href: "/category/indo-western" },
-  { name: "Suit Set", href: "/category/suit-set" },
-  { name: "Co-ord Set", href: "/category/co-ord-set" },
+  { name: "Shirts", href: "/category/shirts" },
+  { name: "Kurtas", href: "/category/kurtas" },
+  { name: "Trousers", href: "/category/trousers" },
+  { name: "Sherwanis", href: "/category/sherwanis" },
   { name: "Contact Us", href: "/contact" },
 ];
 
@@ -25,19 +29,22 @@ export default function ClerkHeader() {
   const [mounted, setMounted] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const [prevPathname, setPrevPathname] = useState(pathname);
   const { isSignedIn } = useAuth();
   const { user } = useUser();
   const isAdmin = isAdminEmail(user?.primaryEmailAddress?.emailAddress);
   const [searchOpen, setSearchOpen] = useState(false);
+
+  if (pathname !== prevPathname) {
+    setPrevPathname(pathname);
+    setMobileMenuOpen(false);
+  }
 
   useEffect(() => {
     const frame = window.requestAnimationFrame(() => setMounted(true));
     return () => window.cancelAnimationFrame(frame);
   }, []);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
@@ -162,7 +169,7 @@ export default function ClerkHeader() {
       </div>
 
       {mobileMenuOpen && (
-        <div className="fixed inset-0 top-20 z-40 bg-white lg:hidden">
+        <div className="fixed top-20 left-0 w-full h-[calc(100vh-5rem)] z-40 bg-white lg:hidden">
           <nav className="flex flex-col gap-1 border-t border-stone-100 p-4" aria-label="Mobile navigation">
             {navigation.map((item) => (
               <Link

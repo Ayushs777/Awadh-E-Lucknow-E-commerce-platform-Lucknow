@@ -25,7 +25,7 @@ export default function NewProductPage() {
     name: "",
     slug: "",
     brand: "Aura-e-Awadh",
-    gender: "Women",
+    gender: "Men",
     category: "",
     subcategory: "",
     productType: "",

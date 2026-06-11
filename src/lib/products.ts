@@ -1,7 +1,7 @@
 import connectToDatabase from "@/lib/mongodb";
 import { Product as ProductModel } from "@/models/Product";
 
-export type ProductCategory = "Saree" | "Indo Western" | "Suit Set" | "Co-ord Set";
+export type ProductCategory = "Shirts" | "T-Shirts" | "Kurtas" | "Trousers" | "Sherwanis";
 
 export interface Product {
   id: string;
@@ -21,11 +21,11 @@ export interface Product {
   comparePrice?: number;
   discount?: number;
   images?: string[];
-  variants?: any[];
+  variants?: Record<string, unknown>[];
   attributes?: Record<string, string>;
 }
 
-function mapProduct(p: any): Product {
+function mapProduct(p: Record<string, unknown> | import("mongoose").LeanDocument<import("@/models/Product").IProduct> | any): Product {
   return {
     id: p._id.toString(),
     slug: p.slug,
@@ -38,7 +38,7 @@ function mapProduct(p: any): Product {
     description: p.description,
     stock: p.stock ?? 0,
     brand: p.brand || "Aura-e-Awadh",
-    gender: p.gender || "Women",
+    gender: p.gender || "Men",
     subcategory: p.subcategory || "",
     productType: p.productType || "",
     comparePrice: p.comparePrice,
@@ -63,7 +63,7 @@ export async function getAllProducts(): Promise<Product[]> {
 export async function getProductBySlug(slug: string): Promise<Product | undefined> {
   try {
     await connectToDatabase();
-    const p: any = await ProductModel.findOne({ slug }).lean();
+    const p = await ProductModel.findOne({ slug }).lean();
     if (!p) return undefined;
     return mapProduct(p);
   } catch (error) {

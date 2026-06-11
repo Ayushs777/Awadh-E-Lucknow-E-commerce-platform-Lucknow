@@ -7,7 +7,7 @@ export interface IOrder extends Document {
   shippingAddress: string;
   city: string;
   pinCode: string;
-  items: any[];
+  items: Record<string, unknown>[];
   total: number;
   status: 'Pending' | 'Paid' | 'Shipped' | 'Delivered' | 'Cancelled' | 'Return Requested' | 'Returned';
   paymentId?: string;

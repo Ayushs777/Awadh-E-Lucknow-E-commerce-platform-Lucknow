@@ -13,7 +13,7 @@ export interface IProduct extends Document {
   name: string;
   slug: string;
   brand: string;
-  gender: 'Men' | 'Women' | 'Kids' | 'Unisex';
+  gender: 'Men' | 'Boys' | 'Unisex';
   category: string;
   subcategory?: string;
   productType?: string;
@@ -42,8 +42,8 @@ const ProductSchema: Schema = new Schema(
     brand: { type: String, required: true, default: "Aura-e-Awadh" },
     gender: { 
       type: String, 
-      enum: ['Men', 'Women', 'Kids', 'Unisex'], 
-      default: 'Women',
+      enum: ['Men', 'Boys', 'Unisex'], 
+      default: 'Men',
       required: true 
     },
     category: { type: String, required: true },

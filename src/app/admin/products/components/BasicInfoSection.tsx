@@ -18,7 +18,7 @@ interface BasicInfoSectionProps {
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
 }
 
-const GENDER_OPTIONS = ["Women", "Men", "Kids", "Unisex"];
+const GENDER_OPTIONS = ["Men", "Boys", "Unisex"];
 
 export default function BasicInfoSection({
   formData,
@@ -185,7 +185,7 @@ export default function BasicInfoSection({
                 name="subcategory"
                 value={formData.subcategory}
                 onChange={onChange}
-                placeholder="e.g. Men, Women, Accessories"
+                placeholder="e.g. Shirts, Trousers, Accessories"
                 className="w-full rounded-md border border-stone-200 bg-stone-50 px-3 py-2 text-sm outline-none transition-colors focus:border-stone-400 focus:bg-white focus:ring-1 focus:ring-stone-400 text-stone-900"
               />
             );

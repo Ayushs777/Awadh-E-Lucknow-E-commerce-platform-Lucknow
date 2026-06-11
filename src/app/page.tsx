@@ -11,8 +11,7 @@ import { getAllProducts, type Product } from "@/lib/products";
 
 export const dynamic = "force-dynamic";
 
-const heroImage =
-  "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=85&w=2200";
+const heroImage = "/mens_hero.png";
 
 const promoItems = [
   {
@@ -106,22 +105,22 @@ export default async function Home() {
               Aura-e-Awadh
             </h1>
             <p className="mt-6 max-w-xl text-base leading-8 text-stone-100 sm:text-lg">
-              Lucknow-inspired occasionwear, sarees, suit sets, and modern
+              Lucknow-inspired occasionwear, sherwanis, kurtas, and modern
               silhouettes woven for elegant everyday celebrations.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link
-                href="/category/saree"
+                href="/category/shirts"
                 className="inline-flex items-center justify-center gap-2 bg-white px-7 py-4 text-sm font-bold text-stone-950 shadow-xl transition hover:-translate-y-0.5 hover:bg-amber-50"
               >
                 Shop New Arrivals
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/category/suit-set"
+                href="/category/trousers"
                 className="inline-flex items-center justify-center border border-white/50 px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-white/10"
               >
-                Explore Suit Sets
+                Explore Trousers
               </Link>
             </div>
           </div>
@@ -199,8 +198,8 @@ export default async function Home() {
           </div>
           <div className="relative min-h-72 overflow-hidden">
             <Image
-              src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=85&w=1400"
-              alt="Premium festive clothing collection"
+              src="/mens_collection.png"
+              alt="Premium men's festive clothing collection"
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover object-center"

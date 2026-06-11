@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,8 +13,8 @@ import {
 } from "lucide-react";
 import { type Product } from "@/lib/products";
 
-const staticCategories = ["All", "Saree", "Indo Western", "Suit Set", "Co-ord Set"];
-const genders = ["Men", "Women", "Kids"];
+const staticCategories = ["All", "Shirts", "T-Shirts", "Kurtas", "Trousers", "Sherwanis"];
+const genders = ["Men", "Boys"];
 
 interface ShopCatalogProps {
   initialProducts: Product[];
@@ -38,6 +38,9 @@ export default function ShopCatalog({ initialProducts, categoriesData = [] }: Sh
   const [selectedColors, setSelectedColors] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState("newest");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [products, setProducts] = useState<Product[]>(initialProducts);
+  const [isLoading, setIsLoading] = useState(false);
+  const isFirstRender = useRef(true);
 
   // 1. Dynamic extraction of all available sizes & colors from products
   const availableSizes = Array.from(
@@ -117,68 +120,55 @@ export default function ShopCatalog({ initialProducts, categoriesData = [] }: Sh
     );
   };
 
-  // 3. Filtering logic
-  const filteredProducts = initialProducts.filter((product) => {
-    // Category check (hierarchy-aware)
-    const categoryAndDescendants = getCategoryAndDescendantNames(selectedCategory);
-    const matchesCategory =
-      selectedCategory === "All" ||
-      categoryAndDescendants.some(name => name.toLowerCase() === product.category.toLowerCase()) ||
-      (product.subcategory && categoryAndDescendants.some(name => name.toLowerCase() === product.subcategory!.toLowerCase())) ||
-      (product.productType && categoryAndDescendants.some(name => name.toLowerCase() === product.productType!.toLowerCase()));
-
-    // Search query check
-    const matchesSearch =
-      product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (product.brand && product.brand.toLowerCase().includes(searchQuery.toLowerCase()));
-
-    // Gender check
-    const matchesGender =
-      selectedGenders.length === 0 ||
-      (product.gender && selectedGenders.includes(product.gender));
-
-    // Price check
-    const matchesMinPrice = minPrice === "" || product.price >= Number(minPrice);
-    const matchesMaxPrice = maxPrice === "" || product.price <= Number(maxPrice);
-
-    // Sizes check
-    const matchesSizes =
-      selectedSizes.length === 0 ||
-      (product.variants &&
-        product.variants.some(
-          (v: any) => selectedSizes.includes(v.size) && v.stock > 0
-        ));
-
-    // Colors check
-    const matchesColors =
-      selectedColors.length === 0 ||
-      (product.variants &&
-        product.variants.some(
-          (v: any) => selectedColors.includes(v.color) && v.stock > 0
-        ));
-
-    return (
-      matchesCategory &&
-      matchesSearch &&
-      matchesGender &&
-      matchesMinPrice &&
-      matchesMaxPrice &&
-      matchesSizes &&
-      matchesColors
-    );
-  });
-
-  // Sorting logic
-  const sortedProducts = [...filteredProducts].sort((a, b) => {
-    if (sortBy === "price-asc") {
-      return a.price - b.price;
+  // 3. Filtering logic via API
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
     }
-    if (sortBy === "price-desc") {
-      return b.price - a.price;
-    }
-    return 0; // "newest" defaults to DB ordering
-  });
+
+    const fetchProducts = async () => {
+      setIsLoading(true);
+      try {
+        const params = new URLSearchParams();
+        if (selectedCategory !== "All") params.append("category", selectedCategory);
+        if (searchQuery) params.append("search", searchQuery);
+        if (selectedGenders.length > 0) params.append("genders", selectedGenders.join(","));
+        if (minPrice) params.append("minPrice", minPrice);
+        if (maxPrice) params.append("maxPrice", maxPrice);
+        if (selectedSizes.length > 0) params.append("sizes", selectedSizes.join(","));
+        if (selectedColors.length > 0) params.append("colors", selectedColors.join(","));
+        if (sortBy) params.append("sort", sortBy);
+
+        const res = await fetch(`/api/products?${params.toString()}`);
+        if (!res.ok) throw new Error("Failed to fetch");
+        const data = await res.json();
+        
+        if (data.products) {
+          setProducts(data.products);
+        }
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    const timeoutId = setTimeout(() => {
+      fetchProducts();
+    }, 300);
+
+    return () => clearTimeout(timeoutId);
+  }, [
+    searchQuery,
+    selectedCategory,
+    selectedGenders,
+    minPrice,
+    maxPrice,
+    selectedSizes,
+    selectedColors,
+    sortBy,
+  ]);
 
   const activeFiltersCount =
     (selectedCategory !== "All" ? 1 : 0) +
@@ -398,7 +388,7 @@ export default function ShopCatalog({ initialProducts, categoriesData = [] }: Sh
             Our Collections
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-stone-300 text-sm sm:text-base">
-            Explore heritage Lucknow embroidery, graceful sarees, suit sets, and occasionwear woven with timeless elegance.
+            Explore heritage Lucknow embroidery, premium shirts, kurtas, and occasionwear woven with timeless elegance.
           </p>
         </div>
       </section>
@@ -465,10 +455,11 @@ export default function ShopCatalog({ initialProducts, categoriesData = [] }: Sh
           {/* Catalog products */}
           <div>
             <div className="mb-6 text-sm text-stone-500 flex justify-between items-center">
-              <span>Showing {sortedProducts.length} results</span>
+              <span>Showing {products.length} results</span>
+              {isLoading && <span className="text-amber-600 font-medium animate-pulse">Updating...</span>}
             </div>
 
-            {sortedProducts.length === 0 ? (
+            {products.length === 0 ? (
               <div className="border border-dashed border-stone-300 rounded bg-stone-50 py-24 text-center">
                 <Search className="mx-auto h-12 w-12 text-stone-400 mb-4" />
                 <h3 className="text-lg font-semibold text-stone-900">No products found</h3>
@@ -484,15 +475,16 @@ export default function ShopCatalog({ initialProducts, categoriesData = [] }: Sh
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 xl:gap-x-8">
-                {sortedProducts.map((product) => (
-                  <div key={product.id} data-testid="product-card" className="group relative flex flex-col border border-stone-100 p-2 shadow-sm transition hover:shadow-md bg-white">
+                {products.map((product, index) => (
+                  <div key={product.id} data-testid="product-card" className={`group relative flex flex-col border border-stone-100 p-2 shadow-sm transition hover:shadow-md bg-white ${isLoading ? 'opacity-50' : ''}`}>
                     <div className="relative aspect-[3/4] w-full overflow-hidden bg-stone-100">
                       <Image
                         src={product.image}
                         alt={product.name}
-                        width={500}
-                        height={667}
-                        className="h-full w-full object-cover object-center transition duration-500 group-hover:scale-105"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        priority={index < 4}
+                        className="object-cover object-center transition duration-500 group-hover:scale-105"
                       />
                       {product.originalPrice && (
                         <span className="absolute left-3 top-3 bg-red-600 text-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded">

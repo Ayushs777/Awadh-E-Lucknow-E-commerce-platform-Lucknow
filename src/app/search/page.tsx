@@ -8,7 +8,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const q = resolvedParams.q || "";
   return {
     title: q ? `Search results for "${q}" | Aura-e-Awadh` : "Search | Aura-e-Awadh",
-    description: `Find ethnic clothing, sarees, suit sets and more at Aura-e-Awadh.`,
+    description: `Find men's clothing, shirts, sherwanis and more at Aura-e-Awadh.`,
   };
 }
 
@@ -107,10 +107,10 @@ export default async function SearchPage({
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            { name: "Sarees", href: "/category/saree", description: "Silk, cotton, georgette and more" },
-            { name: "Indo Western", href: "/category/indo-western", description: "Fusion elegance for every occasion" },
-            { name: "Suit Sets", href: "/category/suit-set", description: "Kurta, dupatta & bottoms" },
-            { name: "Co-ord Sets", href: "/category/co-ord-set", description: "Matching top & bottom sets" },
+            { name: "Shirts", href: "/category/shirts", description: "Casual and formal shirts" },
+            { name: "Kurtas", href: "/category/kurtas", description: "Classic ethnic wear" },
+            { name: "Trousers", href: "/category/trousers", description: "Comfortable and stylish bottoms" },
+            { name: "Sherwanis", href: "/category/sherwanis", description: "Premium wedding collection" },
           ].map((cat) => (
             <Link
               key={cat.name}
